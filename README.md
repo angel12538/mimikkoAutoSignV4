@@ -1,5 +1,5 @@
 # mimikkoAutoSignV4  
-用于兽耳桌面相关V4接口测试  
+用于兽耳助手相关V4接口测试  
 不要到处宣传 偷偷用就行了 应该不会封号吧
 ## 使用
 1. 抓包软件获取登录时的`device-id`,`authorization`  
