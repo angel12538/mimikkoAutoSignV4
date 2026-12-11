@@ -79,7 +79,7 @@ def notify_sign_once(sendkey, sign_date, continuous_sign, log):
         return
 
     if not send_notice(
-        sendkey, "兽耳桌面｜今日已签到",
+        sendkey, "兽耳助手｜今日已签到",
         f"日期：{day}\n\n连续签到：{continuous_sign} 天",
         f"{day} 已签到，连续 {continuous_sign} 天", log,
     ):
@@ -143,7 +143,7 @@ def notify_task_failures(sendkey, failures, log, details=None, now=None):
         desp = f"时间：{timestamp}（北京时间）\n\n失败项目：{names}\n\n详情请查看 `log/main.log`。"
 
     if not send_notice(
-        sendkey, "兽耳桌面｜任务运行失败",
+        sendkey, "兽耳助手｜任务运行失败",
         desp, f"失败项目：{names}", log,
     ):
         return
