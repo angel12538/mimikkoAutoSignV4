@@ -1,5 +1,5 @@
 # mimikkoAutoSignV4  
-用于兽耳助手相关V4接口测试  
+兽耳助手（Mimikko）V4 自动签到与日常任务脚本，支持签到、悬赏、能源中心、助手任务与出游、邮件领取、硬币商店，以及 Docker 常驻部署（配置热生效）和 Server酱 Max 推送
 不要到处宣传 偷偷用就行了 应该不会封号吧
 ## 使用
 1. 抓包软件获取登录时的`device-id`,`authorization`  
