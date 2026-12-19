@@ -150,11 +150,32 @@ Task:
 ## 说明
 这只是一个脚本，不要期望有太多功能。  
 ## 更新
+20261211:
+- update：将项目简介、`README.md` 与 Server酱 Max 推送通知标题中的「兽耳桌面」统一更名为「兽耳助手」
+
+20261210:（`config.yaml` 新增可选 `Task.Sign.serverchan_sendkey` 配置项）
+- feat：新增 Docker 常驻部署方案（`Dockerfile`、`docker/entrypoint.py`、白名单 `.dockerignore`）
+    - 默认以非 root 用户运行，通过挂载目录持久化配置、助手列表、日志与推送去重数据库
+    - 支持配置热生效：直接修改宿主机 `config.yaml` 保存后无需重启容器，定时开关与间隔约 5 秒内生效，任务与推送设置下一轮生效
+- feat：新增 Server酱 Max 每日签到与任务失败推送（配置 `Task.Sign.serverchan_sendkey` 开启，留空关闭）
+    - 每日签到确认后按北京时间每天最多推送一次（含连续签到天数），去重记录保存在 `log/serverchan.sqlite3`，失败自动重试并处理跨零点边界
+    - 任务失败在本轮结束汇总发送并附带脱敏错误摘要，按「北京时间自然日 + 失败项目」去重；自动跳过「能源值不足」「工作角色超出最大上限」等正常游戏限制与助手出游空闲不足提示，避免误报刷屏
+- fix & refactor：常驻运行稳定性加固与既有问题修复
+    - 自动重登更新 `config.yaml` 改为保留原有注释的原子替换（同时原子备份 `config_old.yaml`），并修复 `self.logwarning` 属性名笔误
+    - `util/logger.py` 移除 `chmod 777` 并安全复用/替换日志句柄以消除多线程关闭竞态；恢复真实任务日志文件名与行号；`travel.log` 改为按需初始化并开启按天轮转
+    - 显式关闭每轮 `gRPC` 通道；定时调度补充 `misfire_grace_time`、`coalesce` 与 `SIGTERM`/`SIGINT` 优雅退出；常驻热重载模式下配置异常不再触发容器重启循环
+    - 修复 `task_update_character_json.py` 中 `if get_cname_en:` 判真笔误；更新 `requirements.txt` 补齐 `pytz`/`protobuf`、移除运行期无需的 `grpcio-tools` 并约束版本区间
+
 20261105:
 - fix bug：`api4_mimikko_cn.cer` 过期导致所有任务报错 `CERTIFICATE_VERIFY_FAILED`
     - 原因：旧文件是 `*.mimikko.cn` 的网站证书本身（2026-09-23 到期），服务器换新证书后校验失败
     - 现改为签发机构的 CA 证书（DigiCert Global Root G2 + RapidSSL TLS RSA CA G1），以后服务器续签证书无需再更新此文件
     - 已部署的用户只需替换这个文件
+
+20251022:
+- fix bug：修复 Windows 下 `Travel`（助手出游）遇到异常/负剩余时间触发 `OSError: [Errno 22]` 导致任务中断的问题
+- fix bug：修复 `util/logger.py` 重复初始化时未关闭旧文件句柄的问题
+- update：`config_example.yaml` 注释已过期的九周年限时兑换项
 
 20250321:(`config.yaml`有变动注意修改。)
 - 9周年活动相关内容添加
